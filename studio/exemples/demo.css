@@ -48,3 +48,4 @@ body[data-style=snack] .chips li{animation:none;background:#0007;border:1px soli
 #stars article>img,#stars article>svg{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
 #stars h3,#stars p,#stars b{margin:10px 14px 0;display:block}#stars p{margin-top:2px;color:var(--soft);font-size:13px}#stars b{color:var(--acc);font-size:18px}
 #stars article>svg{background:var(--art)}
+.embed .flag a,.embed footer nav,.embed footer>a,.embed footer p+p{display:none}

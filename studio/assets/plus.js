@@ -19,7 +19,8 @@ $("#year").textContent = new Date().getFullYear();
 const dock = $(".dock");
 const placeDock = () => {
   const top = $("#contact").getBoundingClientRect().top;
-  dock.classList.toggle("off", scrollY < 500 || top < innerHeight);
+  const phone = $(".phone-frame").getBoundingClientRect();
+  dock.classList.toggle("off", scrollY < 500 || top < innerHeight || (phone.top < innerHeight && phone.bottom > 0));
 };
 addEventListener("scroll", placeDock, { passive: true });
 placeDock();

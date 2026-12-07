@@ -104,3 +104,6 @@ const mark = () => {
 };
 addEventListener("scroll", mark, { passive: true });
 mark();
+
+/* Affichage intégré dans la page d'accueil : pas de liens qui rechargeraient le site dans le cadre. */
+if (new URLSearchParams(location.search).has("integre")) document.body.classList.add("embed");
