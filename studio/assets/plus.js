@@ -25,11 +25,9 @@ const placeDock = () => {
 addEventListener("scroll", placeDock, { passive: true });
 placeDock();
 
-/* Filtres de l'exemple */
-$$("[data-f]").forEach(button => button.addEventListener("click", () => {
-  $$("[data-f]").forEach(b => b.setAttribute("aria-pressed", b === button));
-  $$(".demo-dish").forEach(d => d.hidden = button.dataset.f !== "" && d.dataset.c !== button.dataset.f);
-}));
+/* Miniatures des exemples : mise à l'échelle selon la largeur disponible */
+const fit = new ResizeObserver(entries => entries.forEach(en => en.target.style.setProperty("--k", en.contentRect.width / 390)));
+$$(".mini").forEach(el => fit.observe(el));
 
 /* Apparition au défilement (sans JavaScript, tout reste visible) */
 $$(".tile,.step,.pricebox,.formbox,.darkbox,.section .head").forEach(el => el.classList.add("reveal"));
