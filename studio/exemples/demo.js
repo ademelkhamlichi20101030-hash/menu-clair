@@ -6,11 +6,15 @@ const MENUS = {
     "Plats": [["Boulettes sauce tomate","Frites maison et salade",18,"","boulettes"],["Waterzooi de volaille","Légumes fondants, pommes vapeur",21],["Cabillaud rôti","Stoemp aux poireaux, beurre citronné",24,"","poisson"],["Risotto aux champignons","Parmesan et herbes fraîches",19,"Végétarien"]],
     "Desserts": [["Mousse au chocolat","Chocolat noir, éclats de spéculoos",8,"","mousse"],["Dame blanche","Glace vanille, chocolat chaud",9],["Tarte du jour","Selon l'arrivage",7]],
     "Boissons": [["Eau plate ou pétillante","50 cl",4.5],["Limonade maison","Citron et menthe, 33 cl",5,"","verre"],["Bière blonde","25 cl, contient du gluten",3.8],["Café","Servi avec un biscuit",3.2]] } },
-  snack: { name: "Snack Exemple", line: "Friterie & sandwiches · exemple fictif", cats: {
-    "Entrées": [["Mini loempias","4 pièces, sauce aigre-douce",5],["Bouchées au fromage","6 pièces",6,"Végétarien","croquette"]],
-    "Plats": [["Mitraillette maison","Pain, viande au choix, frites, sauce",10.5,"Le classique","sandwich"],["Dürüm poulet","Crudités, sauce au choix",9.5],["Grande frite","Cuite en deux bains",4.5,"","frites"],["Burger du coin","Bœuf, cheddar, oignons confits",11]],
-    "Desserts": [["Gaufre de Liège","Sucre perlé",3.5],["Glace en pot","Vanille ou chocolat",3,"","mousse"]],
-    "Boissons": [["Soda","33 cl",2.5,"","verre"],["Eau","50 cl",2]] } },
+  snack: { name: "Snack Exemple", line: "Friterie & snack · établissement fictif · Bruxelles", cats: {
+    "Frites": [["Petite frite","Cuite en deux bains",3.5,"","1573080496219-bb080dd4f877|frites"],["Grande frite","Pour les grosses faims",4.5,"","frites"],["Frites cheddar & oignons","Cheddar fondu, oignons frits",6.5,"Populaire","1518013431117-eb1465fa5752|frites"]],
+    "Pains & dürüms": [["Mitraillette","Demi-baguette, viande au choix, frites, sauce",10,"Le classique","sandwich"],["Dürüm poulet","Galette grillée, crudités, sauce au choix",9.5,"","sandwich"],["Crispy chicken","Poulet pané, cheddar, salade, pickles",9,"","1606755962773-d324e0a13086|sandwich"],["Hot-dog","Saucisse grillée, oignons, moutarde",6,"","1612392062631-94dd858cba88|sandwich"]],
+    "Burgers": [["Cheeseburger","Bœuf, cheddar, tomate, sauce maison",8.5,"","1568901346375-23c9450c58cd|sandwich"],["Double cheese","Deux steaks, double cheddar",11,"","1550547660-d9450f859349|sandwich"]],
+    "Snacks": [["Fricadelle","Nature, spéciale en option",3.2,"","croquette"],["Boulette","Sauce tomate en option",3.5,"","boulettes"],["Poulycroc","Poulet pané",3.5,"","croquette"],["Mexicano","Relevé",3.8,"Relevé","croquette"],["Onion rings","8 pièces",5,"","1639024471283-03518883512d|croquette"]],
+    "Menus": [["Menu mitraillette","Mitraillette et boisson 33 cl",11.5,"","sandwich"],["Menu burger","Cheeseburger, petite frite, boisson",13,"Complet","frites"],["Menu enfant","Nuggets, petite frite, boisson",8,"","croquette"]],
+    "Sauces": [["Mayonnaise, ketchup, andalouse","Au choix",0.8],["Samouraï, américaine, tartare","Au choix",0.9]],
+    "Boissons": [["Soda","33 cl",2.5,"","1554866585-cd94860890b7|verre"],["Milkshake","Vanille, fraise ou chocolat",4.5,"","1572490122747-3968b75cc699|verre"],["Eau","50 cl",2,"","verre"]],
+    "Desserts": [["Brownie","Chocolat",3.5,"","1606313564200-e75d5e30476c|mousse"],["Gaufre de Liège","Sucre perlé",3.5]] } },
   pizzeria: { name: "Pizzeria Fictive", line: "Pâte du jour · exemple fictif", cats: {
     "Entrées": [["Bruschetta","Tomates, ail, basilic",8,"Végétarien"],["Burrata","Tomates cerises, pesto",12,"Végétarien","mousse"]],
     "Plats": [["Margherita","Tomate, mozzarella, basilic",11,"Végétarien","pizza"],["Diavola","Tomate, mozzarella, salami piquant",14,"Relevée","pizza"],["Quattro formaggi","Mozzarella, gorgonzola, taleggio, parmesan",15],["Tagliatelle al ragù","Sauce mijotée",16]],
@@ -23,7 +27,7 @@ const MENUS = {
     "Boissons": [["Accord en trois verres","Sélection de la maison",32,"","verre"],["Infusion du jardin","Verveine et menthe",6]] } }
 };
 
-/* Illustrations originales (pas de photos de plats réels). */
+/* Illustrations originales ; certaines sont remplacées par des photos Unsplash (licence libre). */
 const plate = inner => `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="var(--art)"/><circle cx="40" cy="40" r="31" fill="#fffdf8"/><circle cx="40" cy="40" r="23" fill="none" stroke="#e5ddcc"/>${inner}</svg>`;
 const ART = {
   croquette: plate('<rect x="21" y="30" width="34" height="13" rx="6" fill="#c9862f" transform="rotate(-14 38 36)"/><rect x="27" y="43" width="34" height="13" rx="6" fill="#b87526" transform="rotate(-14 44 49)"/><circle cx="55" cy="28" r="5" fill="#4f7d3a"/>'),
@@ -36,6 +40,17 @@ const ART = {
   frites: plate('<path d="M27 52l-3-27M34 52l-1-32M41 52l2-31M47 52l6-27M53 52l8-20" stroke="#ebb63c" stroke-width="5"/><path d="M23 42h36l-5 20H28z" fill="#b83a24"/>'),
   pizza: plate('<circle cx="40" cy="40" r="26" fill="#d99b4c"/><circle cx="40" cy="40" r="21" fill="#bf3d24"/><circle cx="32" cy="33" r="6" fill="#fbf1d8"/><circle cx="49" cy="43" r="7" fill="#fbf1d8"/><circle cx="35" cy="50" r="5" fill="#fbf1d8"/><circle cx="47" cy="29" r="3" fill="#4f7d3a"/><circle cx="39" cy="41" r="3" fill="#4f7d3a"/>')
 };
+
+/* "idUnsplash|illustration" : photo, avec l'illustration en secours si elle ne charge pas. */
+const visual = art => {
+  const [a, backup] = art.split("|");
+  if (!backup) return ART[a];
+  return `<img src="https://images.unsplash.com/photo-${a}?auto=format&fit=crop&w=200&h=200&q=75" alt="" loading="lazy" data-backup="${backup}">`;
+};
+addEventListener("error", e => {
+  const img = e.target;
+  if (img.dataset?.backup) img.outerHTML = ART[img.dataset.backup];
+}, true);
 
 const key = new URLSearchParams(location.search).get("style");
 const style = Object.hasOwn(MENUS, key) ? key : "brasserie";
@@ -50,7 +65,7 @@ document.getElementById("line").textContent = menu.line;
 document.getElementById("cats").innerHTML = Object.keys(menu.cats).map(c => `<a href="#${slug(c)}">${c}</a>`).join("");
 document.getElementById("menu").innerHTML = Object.entries(menu.cats).map(([cat, items]) => `
   <section id="${slug(cat)}"><h2>${cat}</h2><ul>${items.map(([n, d, p, tag, art]) => `
-    <li>${art ? `<div class="art">${ART[art]}</div>` : ""}
+    <li>${art ? `<div class="art">${visual(art)}</div>` : ""}
       <div class="txt"><h3>${n}</h3><p>${d}</p>${tag ? `<span>${tag}</span>` : ""}</div>
       <b>${euro(p)}</b></li>`).join("")}</ul></section>`).join("");
 document.querySelectorAll("#styles a").forEach(a => { if (a.dataset.s === style) a.setAttribute("aria-current", "page"); });

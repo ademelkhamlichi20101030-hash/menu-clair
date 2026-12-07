@@ -15,6 +15,15 @@ addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 addEventListener("scroll", () => $("header").classList.toggle("scrolled", scrollY > 10), { passive: true });
 $("#year").textContent = new Date().getFullYear();
 
+/* Bouton « devis » sur mobile : masqué en haut de page et près du formulaire */
+const dock = $(".dock");
+const placeDock = () => {
+  const top = $("#contact").getBoundingClientRect().top;
+  dock.classList.toggle("off", scrollY < 500 || top < innerHeight);
+};
+addEventListener("scroll", placeDock, { passive: true });
+placeDock();
+
 /* Filtres de l'exemple */
 $$("[data-f]").forEach(button => button.addEventListener("click", () => {
   $$("[data-f]").forEach(b => b.setAttribute("aria-pressed", b === button));

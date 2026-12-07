@@ -17,7 +17,9 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 12px 30px #0008}
 .demo-more>img{background:#fff;border-radius:12px;padding:4px;flex:none}
 .demo-more h3{margin:0;font:500 26px Georgia,serif}.demo-more p{color:#bbb;margin:8px 0 0;font-size:14px}.demo-more .actions{margin:16px 0 0}
 .gal-title{text-align:center;font:500 30px Georgia,serif;margin:60px 0 4px}.gal-note{text-align:center;color:#a9ad9f;font-size:13px;margin:0 0 24px}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:900px;margin:auto}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1040px;margin:auto}
+.dock{display:none}
+@media(max-width:800px){.gallery{grid-template-columns:1fr 1fr}.dock{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 8px 28px #000b;transition:translate .3s,visibility .3s}.dock.off{translate:0 160%;visibility:hidden}}
 .shot{display:block;text-align:center}
 .shot img{width:100%;height:auto;display:block;border-radius:30px;border:7px solid #262822;box-shadow:0 20px 45px #0007;transition:transform .35s,border-color .35s}
 .shot:hover img{transform:translateY(-8px);border-color:#6b5831}
