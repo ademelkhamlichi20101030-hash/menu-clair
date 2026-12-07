@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111512">
+<meta name="theme-color" content="#111512"><meta name="color-scheme" content="light dark">
 <meta name="description" content="MenuClair crée des menus digitaux élégants avec QR code pour restaurants, snacks, friteries et cafés en Belgique. Découvrez le fonctionnement et demandez une proposition.">
 <meta property="og:title" content="MenuClair — Votre carte, claire en un scan">
 <meta property="og:description" content="Un menu digital personnalisé, accessible par QR code et pensé pour les smartphones.">
@@ -24,6 +24,15 @@
 @media(max-width:700px){.wrap{width:min(100% - 30px,560px)}.topline{font-size:10px}.navrow{height:68px}.menu-toggle{display:block}.navright>.btn{display:none}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:15px 24px 22px;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.hero{padding:58px 0 55px;grid-template-columns:1fr;gap:24px}.hero-copy>p{font-size:15px}.visual{min-height:390px}.visual-orbit{width:310px;height:310px;right:8%}.phone{width:220px}.note-float{left:0;top:32px}.demo-float{right:0;bottom:20px}.bandinner{justify-content:center;text-align:center}.section{padding:65px 0}.grid3{grid-template-columns:1fr}.problemgrid,.demo-panel,.receive-grid,.details,.contactgrid{grid-template-columns:1fr;gap:25px}.solution{padding:25px}.steps{grid-template-columns:1fr 1fr}.demo-preview{max-width:100%}.receive-list{grid-template-columns:1fr 1fr}.pricegrid,.faq{grid-template-columns:1fr}.cta{padding:30px;display:block}.cta .btn{margin-top:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.mobile-cta{display:block;position:fixed;z-index:18;bottom:12px;left:15px;right:15px}.mobile-cta .btn{width:100%;box-shadow:0 8px 25px #14271e40}.footer{padding-bottom:95px}}
 @media(max-width:390px){.trustline{gap:8px;display:grid}.steps{grid-template-columns:1fr}.styles{grid-template-columns:1fr 1fr}.receive-list{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}.footgrid>div:first-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+@media (prefers-color-scheme: dark){
+:root{color-scheme:dark;--ink:#edf2ed;--paper:#111713;--white:#1b241e;--muted:#aab7ad;--line:#354239;--green:#9bc5a8;--green2:#263b2d;--lime:#d8e6a8;--gold:#d8b875;--shadow:0 24px 70px #0008}
+body{background:var(--paper);color:var(--ink)}p,.muted,small{color:var(--muted)}
+.header,.navlinks,.card,.tile,.pricecard,.faq details,.solution,.problemcard,.step,.receive-item,.stylecard,.contactform,.demo-panel,.quote-card,.visual,.note-float,.demo-float,.phone,.footer,.cta,.band,.receive-list>*,.details>*,.price-note,.qr-demo{background-color:#1b241e;color:var(--ink);border-color:var(--line)}
+.header{background:#111713ed}.navlinks{background:#172019}.btn{background:#315c43;color:#fff;border-color:#52765c}.btn.light{background:transparent;color:var(--green)}.btn:hover{background:#3d6c50}.eyebrow,.navlinks a:hover{color:#a7cdb0}
+input,select,textarea{background:#18221b;color:var(--ink);border-color:var(--line)}
+img{opacity:.96} .topline{background:#243d2d;color:#eaf0e8}
+}
 </style>
 </head>
 <body>
