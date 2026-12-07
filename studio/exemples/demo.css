@@ -35,3 +35,16 @@ footer{padding:32px 0 44px;text-align:center;font-size:13px;color:var(--soft)}
 footer>a{color:var(--acc);font-weight:700}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+li[hidden],section[hidden],#stars[hidden]{display:none}
+.logo{width:72px;height:72px;margin-bottom:10px;filter:drop-shadow(0 6px 16px #0009)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}
+body[data-style=snack] .chips li{animation:none;background:#0007;border:1px solid #ffffff40;border-radius:99px;padding:5px 12px;font-size:12px}
+#search{width:100%;margin-top:18px;padding:14px 18px;border-radius:99px;border:1px solid #4a3f2c;background:var(--card);color:var(--ink);font:inherit}
+#search:focus-visible{outline:3px solid var(--acc)}
+#stars{padding-top:26px}
+#stars .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+#stars article{flex:0 0 70%;max-width:260px;scroll-snap-align:start;background:var(--card);border-radius:18px;overflow:hidden;padding-bottom:14px}
+#stars article>img,#stars article>svg{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+#stars h3,#stars p,#stars b{margin:10px 14px 0;display:block}#stars p{margin-top:2px;color:var(--soft);font-size:13px}#stars b{color:var(--acc);font-size:18px}
+#stars article>svg{background:var(--art)}
