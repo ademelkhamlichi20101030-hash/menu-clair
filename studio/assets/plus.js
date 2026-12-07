@@ -25,10 +25,6 @@ const placeDock = () => {
 addEventListener("scroll", placeDock, { passive: true });
 placeDock();
 
-/* Miniatures des exemples : mise à l'échelle selon la largeur disponible */
-const fit = new ResizeObserver(entries => entries.forEach(en => en.target.style.setProperty("--k", en.contentRect.width / 390)));
-$$(".mini").forEach(el => fit.observe(el));
-
 /* Apparition au défilement (sans JavaScript, tout reste visible) */
 $$(".tile,.step,.pricebox,.formbox,.darkbox,.section .head").forEach(el => el.classList.add("reveal"));
 if ("IntersectionObserver" in window) {
