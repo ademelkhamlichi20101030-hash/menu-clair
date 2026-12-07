@@ -1,0 +1,53 @@
+/* Ajouts MenuClair : exemples, animations. Les couleurs viennent du thème de index.html. */
+h3{line-height:1.25}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #d9b66e;outline-offset:3px}
+.toggle{color:#f4f1e8}
+header{transition:box-shadow .3s}header.scrolled{box-shadow:0 12px 30px #0008}
+.btn{align-items:center;justify-content:center;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #d9b66e33}
+.btn.secondary{background:transparent;color:#f4f1e8;border:1px solid #4a4b40}.btn.secondary:hover{border-color:#d9b66e;background:#d9b66e14}
+.links a:not(.btn){transition:color .2s}.links a:not(.btn):hover{color:#d9b66e}
+.hero{overflow:hidden}
+.card-preview img{height:auto}
+.ring{position:absolute;inset:0;border:1px solid #d9b66e;border-radius:24px;opacity:0;pointer-events:none}
+.demo-cats button{border:1px solid #ddd4c5;border-radius:30px;padding:9px 14px;font:600 12px system-ui,sans-serif;background:transparent;color:#24211d;cursor:pointer;transition:background .2s,color .2s}
+.demo-cats button[aria-pressed=true]{background:#24211d;color:#fff}
+.demo-dish[hidden]{display:none}
+.demo-more{max-width:900px;margin:0 auto;display:flex;gap:26px;align-items:center;background:#191b18;border:1px solid #34382f;border-radius:18px;padding:26px}
+.demo-more>img{background:#fff;border-radius:12px;padding:4px;flex:none}
+.demo-more h3{margin:0;font:500 26px Georgia,serif}.demo-more p{color:#bbb;margin:8px 0 0;font-size:14px}.demo-more .actions{margin:16px 0 0}
+.gal-title{text-align:center;font:500 30px Georgia,serif;margin:60px 0 4px}.gal-note{text-align:center;color:#a9ad9f;font-size:13px;margin:0 0 24px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:900px;margin:auto}
+.shot{display:block;text-align:center}
+.shot img{width:100%;height:auto;display:block;border-radius:30px;border:7px solid #262822;box-shadow:0 20px 45px #0007;transition:transform .35s,border-color .35s}
+.shot:hover img{transform:translateY(-8px);border-color:#6b5831}
+.shot b{display:block;margin-top:14px}.shot span{font-size:12px;color:#d9b66e}
+.incl{max-width:760px;margin:16px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.incl>div{background:#191b18;border:1px solid #34382f;border-radius:20px;padding:24px}
+.incl h3{margin:0 0 12px;font:500 21px Georgia,serif}.incl ul{list-style:none;margin:0;padding:0;font-size:14px;color:#c9c6ba}
+.incl li{padding:5px 0 5px 24px;position:relative}.incl li:before{position:absolute;left:0;color:#d9b66e}
+.yes li:before{content:"✓"}.no li:before{content:"✕";color:#8b8f83!important}
+.fine{max-width:760px;margin:18px auto 0;text-align:center;font-size:12px;color:#a9ad9f}
+.tile{transition:transform .3s,border-color .3s}.tile:hover{transform:translateY(-6px);border-color:#6b5831}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:14px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:#d9b66e;font-size:22px;line-height:1;transition:transform .25s}.faq details[open] summary:after{transform:rotate(45deg)}
+.copy{width:100%}
+@media(max-width:800px){.links.open .btn{align-self:stretch}}
+@media(max-width:620px){
+ .demo-more{flex-direction:column;text-align:center}.demo-more .actions{justify-content:center}
+ .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 14px}.shot{flex:0 0 68%;scroll-snap-align:center}
+ .incl{grid-template-columns:1fr}footer a{display:inline-block;margin:4px 15px 4px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .heroGrid>div:first-child>*{animation:up .7s both}
+ .heroGrid>div:first-child>:nth-child(2){animation-delay:.08s}.heroGrid>div:first-child>:nth-child(3){animation-delay:.16s}.heroGrid>div:first-child>:nth-child(4){animation-delay:.22s}.heroGrid>div:first-child>:nth-child(5){animation-delay:.28s}.heroGrid>div:first-child>:nth-child(6){animation-delay:.34s}
+ .card-preview{animation:float 6s ease-in-out infinite}
+ .ring{animation:ping 3.6s ease-out infinite}.r2{animation-delay:1.8s}
+ .reveal{transition:opacity .6s ease,translate .6s ease}.reveal.wait{opacity:0;translate:0 24px}
+ .demo-dish:not([hidden]){animation:up .35s both}
+ .faq details[open] p{animation:up .3s both}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:rotate(1deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(-12px)}}
+@keyframes ping{0%{transform:scale(.94);opacity:.7}70%,100%{transform:scale(1.14);opacity:0}}
