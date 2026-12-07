@@ -3,7 +3,16 @@
  * Déployer ce projet en application Web (exécuter en tant que vous,
  * accès : toute personne) puis utiliser l'URL /exec dans le formulaire.
  */
-const DESTINATION = 'ademelkhamlichi20101030@gmail.com';
+/* Les demandes arrivent sur le compte Google qui installe ce script.
+   Aucune adresse n'a besoin d'être écrite ici. */
+function destination_() {
+  return Session.getEffectiveUser().getEmail();
+}
+
+/* À lancer une fois depuis l'éditeur : autorise l'envoi et vous envoie un e-mail de test. */
+function testerEnvoi() {
+  MailApp.sendEmail(destination_(), 'Test MenuClair', 'L’envoi d’e-mails fonctionne.');
+}
 
 function doPost(e) {
   const p = (e && e.parameter) ? e.parameter : {};
@@ -32,7 +41,7 @@ function doPost(e) {
 
   try {
     MailApp.sendEmail({
-      to: DESTINATION,
+      to: destination_(),
       subject: subject,
       body: body,
       replyTo: email,
@@ -66,5 +75,5 @@ function output_(message) {
     '<!doctype html><html><meta charset="utf-8"><body>' +
     '<p>' + message.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) +
     '</p></body></html>'
-  );
+  ).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
