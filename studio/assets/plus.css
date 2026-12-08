@@ -53,11 +53,3 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 12px 30px #0008}
 .card-preview .card-site{left:5.8%;bottom:1.9%}
 .product .glow{border:0;border-radius:0;box-shadow:none;width:100%;height:100%;background:radial-gradient(closest-side,#d9b66e26,#d9b66e00)}
 .card-preview .card-site{left:7%;bottom:3.4%}
-/* Animation de la carte : flottement vertical et reflet découpé à la forme de la carte. */
-.card-preview::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,#0000 40%,#fff6 50%,#0000 60%) no-repeat;background-size:250% 100%;-webkit-mask:url(img/carte-nette.webp) center/100% 100% no-repeat;mask:url(img/carte-nette.webp) center/100% 100% no-repeat}
-@media(prefers-reduced-motion:no-preference){
- .card-preview{animation:card-float 5s ease-in-out infinite}
- .card-preview::after{animation:card-shine 6s ease-in-out infinite}
-}
-@keyframes card-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes card-shine{0%,55%{opacity:1;background-position:100% 0}85%,100%{opacity:1;background-position:0 0}}
