@@ -1,11 +1,6 @@
 /* Menus de démonstration : tous les établissements, plats et prix sont FICTIFS.
    Structure : [nom, description, prix, étiquette?] */
 const MENUS = {
-  brasserie: { name: "Restaurant Démo", line: "Cuisine de saison · exemple fictif", cats: {
-    "Entrées": [["Croquettes au fromage","Deux pièces, persil frit, citron",12,"Végétarien"],["Velouté de potimarron","Crème fermière, graines grillées",9,"Végétarien"],["Carpaccio de bœuf","Parmesan, roquette, huile d'olive",14]],
-    "Plats": [["Boulettes sauce tomate","Frites maison et salade",18,""],["Waterzooi de volaille","Légumes fondants, pommes vapeur",21],["Cabillaud rôti","Stoemp aux poireaux, beurre citronné",24,""],["Risotto aux champignons","Parmesan et herbes fraîches",19,"Végétarien"]],
-    "Desserts": [["Mousse au chocolat","Chocolat noir, éclats de spéculoos",8,"","w:Chocolate Mousse.jpg"],["Dame blanche","Glace vanille, chocolat chaud",9],["Tarte du jour","Selon l'arrivage",7]],
-    "Boissons": [["Eau plate ou pétillante","50 cl",4.5],["Limonade maison","Citron et menthe, 33 cl",5,""],["Bière blonde","25 cl, contient du gluten",3.8],["Café","Servi avec un biscuit",3.2]] } },
   snack: { name: "Croc’Démo", line: "Friterie · burgers · dürüms — établissement fictif", cats: {
     "Frites": [["Petite frite","Cuite en deux bains",3.5,"","u:1573080496219-bb080dd4f877"],["Grande frite","Pour les grosses faims",4.5,"","w:Friet met mayonaise (6877304307).jpg"],["Frites cheddar & oignons","Cheddar fondu, oignons frits",6.5,"Populaire","u:1518013431117-eb1465fa5752"]],
     "Pains & dürüms": [["Mitraillette","Demi-baguette, viande au choix, frites, sauce",10,"Le classique","w:Mitraillette (fast food).jpg"],["Dürüm poulet","Galette grillée, crudités, sauce au choix",9.5,"","w:Tavuklu dürüm.jpg"],["Crispy chicken","Poulet pané, cheddar, salade, pickles",9,"","u:1606755962773-d324e0a13086"],["Hot-dog","Saucisse grillée, oignons, moutarde",6,"","u:1612392062631-94dd858cba88"]],
@@ -15,16 +10,7 @@ const MENUS = {
     "Sauces": [["Mayonnaise, ketchup, andalouse","Au choix",0.8],["Samouraï, américaine, tartare","Au choix",0.9]],
     "Boissons": [["Soda","33 cl",2.5,"","u:1554866585-cd94860890b7"],["Milkshake","Vanille, fraise ou chocolat",4.5,"","u:1572490122747-3968b75cc699"],["Eau","50 cl",2,""]],
     "Desserts": [["Brownie","Chocolat",3.5,"","u:1606313564200-e75d5e30476c"],["Gaufre de Liège","Sucre perlé",3.5,"","w:Gaufre liege.jpg"]] } },
-  pizzeria: { name: "Pizzeria Fictive", line: "Pâte du jour · exemple fictif", cats: {
-    "Entrées": [["Bruschetta","Tomates, ail, basilic",8,"Végétarien"],["Burrata","Tomates cerises, pesto",12,"Végétarien"]],
-    "Plats": [["Margherita","Tomate, mozzarella, basilic",11,"Végétarien","w:Pizza Margherita (14703152728).jpg"],["Diavola","Tomate, mozzarella, salami piquant",14,"Relevée","w:Pizza Diavolo.jpg"],["Quattro formaggi","Mozzarella, gorgonzola, taleggio, parmesan",15],["Tagliatelle al ragù","Sauce mijotée",16]],
-    "Desserts": [["Tiramisu","Recette au café",7,"","w:Tiramisu dessert.jpg"],["Panna cotta","Coulis de fruits rouges",6.5,"","w:Panna cotta.jpg"]],
-    "Boissons": [["Eau pétillante","75 cl",6],["Citronnade","33 cl",4,""]] } },
-  table: { name: "Table Imaginaire", line: "Menu gastronomique · exemple fictif", cats: {
-    "Entrées": [["Saint-Jacques","Chou-fleur, noisette, beurre brun",24,""],["Betterave en croûte de sel","Chèvre frais, vinaigre de sureau",19,"Végétarien"]],
-    "Plats": [["Pigeon rôti","Céleri, mûres, jus corsé",38],["Turbot","Asperges blanches, sauce au vin jaune",42,""]],
-    "Desserts": [["Chocolat & sarrasin","Crémeux, tuile, glace",16,""],["Agrumes","Sorbet, meringue, huile d'olive",14]],
-    "Boissons": [["Accord en trois verres","Sélection de la maison",32,""],["Infusion du jardin","Verveine et menthe",6]] } }
+
 };
 
 /* Photos réelles : "u:" = Unsplash, "w:" = Wikimedia Commons (nom exact du fichier).
@@ -42,7 +28,7 @@ addEventListener("error", e => {
 }, true);
 
 const key = new URLSearchParams(location.search).get("style");
-const style = Object.hasOwn(MENUS, key) ? key : "brasserie";
+const style = "snack";
 const menu = MENUS[style];
 const slug = s => s.normalize("NFD").replace(/[^a-z]/gi, "").toLowerCase();
 const euro = n => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
@@ -82,7 +68,7 @@ if (style === "snack") {
   });
 }
 
-document.querySelectorAll("#styles a").forEach(a => { if (a.dataset.s === style) a.setAttribute("aria-current", "page"); });
+
 
 const links = [...document.querySelectorAll("#cats a")];
 const mark = () => {
