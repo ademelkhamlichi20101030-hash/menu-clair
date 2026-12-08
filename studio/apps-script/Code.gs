@@ -49,14 +49,20 @@ function doPost(e) {
     });
 
     if (p.confirmation === 'yes') {
+      const text =
+        'Bonjour ' + name + ',\n\n' +
+        'Vous venez de remplir le formulaire de devis sur le site MenuClair pour « ' + place + ' ».\n' +
+        'Nombre de cartes demandé : ' + quantity + '\n\n' +
+        'Votre demande nous est bien parvenue. Nous vous répondrons par e-mail.\n' +
+        'Pour ajouter une précision ou envoyer votre carte, répondez simplement à ce message.\n\n' +
+        'Cordialement,\nMenuClair\n\n' +
+        'Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail.';
       MailApp.sendEmail({
         to: email,
-        subject: 'Confirmation de votre demande — MenuClair',
-        body:
-          'Bonjour ' + name + ',\n\n' +
-          'Nous avons bien reçu votre demande concernant ' + place + '. ' +
-          'Merci pour votre intérêt ! Nous reviendrons vers vous par e-mail dès que possible.\n\n' +
-          'Votre équipe MenuClair'
+        subject: 'Votre demande de devis MenuClair',
+        body: text,
+        name: 'MenuClair',
+        replyTo: destination_()
       });
     }
     return output_('Votre demande a bien été envoyée. Merci !');

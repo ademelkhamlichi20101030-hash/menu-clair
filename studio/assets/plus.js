@@ -52,7 +52,7 @@ form.addEventListener("submit", () => {
   pending = setTimeout(() => done("Le service d'envoi ne répond pas. Vérifiez votre connexion, ou copiez votre demande pour nous la transmettre autrement."), 15000);
 });
 frame.addEventListener("load", () => {
-  if (pending) done("Demande envoyée au service de messagerie. Cette page ne peut pas vérifier sa réception : sans réponse de notre part, renvoyez-la ou copiez-la pour nous la transmettre.");
+  if (pending) done("Demande envoyée au service de messagerie. Cette page ne peut pas vérifier sa réception : sans réponse de notre part, renvoyez-la ou copiez-la pour nous la transmettre. Si vous avez demandé une confirmation, regardez aussi dans vos courriers indésirables (spams).");
 });
 $("#copy").addEventListener("click", async () => {
   if (!form.reportValidity()) return;
