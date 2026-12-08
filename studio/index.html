@@ -34,7 +34,7 @@ body{background:#10110f;color:#f4f1e8}header{background:#10110ff0;border-color:#
 </head>
 <body>
 <div class="top">QR CODE + NFC <b>·</b> VOTRE MENU EN UN GESTE</div>
-<header><div class="wrap nav"><a class="brand" href="#accueil">Menu<span>Clair</span></a><div class="nav-right"><label class="language-label" for="languageSelect">🌐</label><select id="languageSelect" class="language-select" aria-label="Choisir la langue"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="nl">🇳🇱 Nederlands</option><option value="ar">🇸🇦 العربية</option></select><button class="toggle" id="toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="links">☰</button></div><nav class="links" id="links"><a href="#demo-menu">Exemple</a><a href="#service">Le service</a><a href="#etapes">Les étapes</a><a href="#tarif">Ce qui est inclus</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Demander un devis</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#accueil">Menu<span>Clair</span></a><div class="nav-right"><label class="language-label" for="languageSelect">🌐</label><select id="languageSelect" class="language-select" aria-label="Choisir la langue"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="nl">🇳🇱 Nederlands</option><option value="ar">🇸🇦 العربية</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option><option value="tr">🇹🇷 Türkçe</option><option value="zh-CN">🇨🇳 中文</option><option value="ja">🇯🇵 日本語</option><option value="pl">🇵🇱 Polski</option><option value="ro">🇷🇴 Română</option><option value="ru">🇷🇺 Русский</option></select><button class="toggle" id="toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="links">☰</button></div><nav class="links" id="links"><a href="#demo-menu">Exemple</a><a href="#service">Le service</a><a href="#etapes">Les étapes</a><a href="#tarif">Ce qui est inclus</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Demander un devis</a></nav></div></header>
 <main>
 <section class="hero" id="accueil"><div class="wrap heroGrid"><div><div class="eyebrow">Menu digital pour restaurants, snacks et cafés en Belgique</div><h1>Votre menu,<br><em>à portée de téléphone.</em></h1><p class="lead">Nous créons le menu en ligne de votre établissement et nous vous fournissons les cartes QR code + NFC déjà configurées pour l'ouvrir.</p><p class="lead" style="font-size:15px">Vous choisissez simplement combien de cartes il vous faut. Vous les recevez prêtes à poser sur vos tables.</p><div class="actions"><a class="btn" href="#contact">Demander un devis ↗</a><a class="btn secondary" href="#demo-menu">Voir un exemple</a></div><div class="hero-prices"><div class="hero-price"><span>Configuration NFC + QR code + garantie</span><strong>49,90 €</strong><small>Une seule fois</small></div><div class="hero-price"><span>Carte QR code + NFC</span><strong>14,90 €</strong><small>Par carte</small></div><p>Création de votre menu en ligne : tarif communiqué dans le devis. <b>Aucun abonnement.</b></p></div><div class="points"><span>Menu créé par MenuClair</span><span>QR code + NFC programmés</span><span>Cartes prêtes à utiliser</span></div></div><div class="product"><div class="glow"></div><div class="card-preview"><img class="card-photo" src="assets/img/carte-v2.webp" width="1149" height="1041" alt="Carte de table MenuClair avec puce NFC et QR code"><span class="card-site">menu-clair.com</span></div></div></div></section>
 <section class="section demo-menu" id="demo-menu"><div class="wrap"><div class="head center" style="text-align:center;margin:auto"><div class="eyebrow">Aperçu du résultat</div><h2>Découvrez un exemple de menu en ligne.</h2><p class="lead">Voici ce que vos clients pourront consulter après avoir scanné votre carte ou approché leur téléphone.</p></div><div class="phone-frame reveal"><iframe src="exemples/?style=snack&amp;integre=1" title="Menu du snack fictif Croc’Démo, utilisable directement" loading="lazy"></iframe></div>
@@ -69,6 +69,19 @@ body{background:#10110f;color:#f4f1e8}header{background:#10110ff0;border-color:#
 <a class="btn dock" href="#contact">Demander un devis</a>
 <script src="assets/plus.js"></script>
 
+
+<div id="google_translate_element" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
+<script>
+window.googleTranslateElementInit = function() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'fr',
+    includedLanguages: 'en,nl,ar,es,de,it,pt,tr,zh-CN,ja,pl,ro,ru',
+    autoDisplay: false
+  }, 'google_translate_element');
+};
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame,.skiptranslate{display:none!important}body{top:0!important}</style>
 <script>
 (function(){
   const translations = {
@@ -253,25 +266,33 @@ body{background:#10110f;color:#f4f1e8}header{background:#10110ff0;border-color:#
     if (node.parentElement && !['SCRIPT','STYLE','OPTION'].includes(node.parentElement.tagName)) original.set(node, node.nodeValue);
   }
   function applyLanguage(lang) {
-    const dict = translations[lang] || {};
-    original.forEach((value, textNode) => {
-      const trimmed = value.trim();
-      if (lang === 'fr') { textNode.nodeValue = value; return; }
-      const translated = dict[trimmed];
-      if (translated) {
-        const leading = value.match(/^\s*/)[0], trailing = value.match(/\s*$/)[0];
-        textNode.nodeValue = leading + translated + trailing;
-      }
-    });
     document.documentElement.lang = lang;
     document.documentElement.dir = 'ltr';
     document.body.style.direction = 'ltr';
     const main = document.querySelector('main');
-    if (main) { main.dir = lang === 'ar' ? 'rtl' : 'ltr'; main.style.direction = lang === 'ar' ? 'rtl' : 'ltr'; }
+    if (main) {
+      main.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      main.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+    }
     const header = document.querySelector('header');
     if (header) { header.dir = 'ltr'; header.style.direction = 'ltr'; }
     select.value = lang;
     try { localStorage.setItem('menuclair-language', lang); } catch(e) {}
+    const setGoogleLanguage = (attempt = 0) => {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+      } else if (attempt < 30) {
+        setTimeout(() => setGoogleLanguage(attempt + 1), 250);
+      }
+    };
+    if (lang === 'fr') {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) { combo.value = 'fr'; combo.dispatchEvent(new Event('change')); }
+    } else {
+      setGoogleLanguage();
+    }
   }
   select.addEventListener('change', function(){ applyLanguage(this.value); });
   let saved = 'fr';
