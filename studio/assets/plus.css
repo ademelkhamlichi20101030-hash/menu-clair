@@ -47,6 +47,14 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 12px 30px #0008}
 @keyframes ping{0%{transform:scale(.94);opacity:.7}70%,100%{transform:scale(1.14);opacity:0}}
 .phone-frame{width:min(390px,100%);margin:32px auto 14px;border:10px solid #262822;border-radius:44px;overflow:hidden;background:#16130f;box-shadow:0 30px 70px #000a,0 0 0 1px #6b5831}
 .phone-frame iframe{display:block;width:100%;height:min(700px,75vh);border:0}
+.phone-open{display:none}
+/* Téléphone et tablette : le cadre devient un simple aperçu. Glisser dessus fait défiler la page, toucher ouvre la démo en plein écran. */
+@media(max-width:800px),(pointer:coarse){
+ .phone-frame{position:relative;width:min(300px,100%);border-width:7px;border-radius:32px}
+ .phone-frame iframe{height:min(460px,62svh);pointer-events:none}
+ .phone-open{display:flex;position:absolute;inset:0;align-items:flex-end;justify-content:center;padding:18px 12px;background:linear-gradient(#0000 55%,#000c)}
+ .demo-menu .gal-note{display:none}
+}
 /* Carte : image détourée, ombre qui suit sa forme, sans rotation. */
 .card-preview{width:min(320px,100%);transform:none}
 .card-preview .card-photo{box-shadow:none;border-radius:0;filter:drop-shadow(0 18px 28px #0008)}
