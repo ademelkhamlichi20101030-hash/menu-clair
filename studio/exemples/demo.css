@@ -51,16 +51,31 @@ body[data-style=snack] .chips li{animation:none;background:#0007;border:1px soli
 .art{background:var(--art)}
 #credits a{color:inherit;padding:0 3px}
 
-/* Bloc coordonnées du restaurant en bas du menu de démonstration */
-.restaurant-info{margin:26px 0 18px;padding:22px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);border-radius:18px;text-align:left;color:var(--ink)}
-.restaurant-info>h2{font-size:21px;margin:0 0 16px;color:var(--acc)}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.info-item{display:flex;gap:10px;align-items:flex-start;min-width:0}
-.info-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--art);color:var(--acc);font-size:18px}
-.info-item h3{font-size:13px;margin:0 0 4px}
-.info-item p,.info-item strong,.info-item a{font-size:13px;margin:0;color:var(--soft);overflow-wrap:anywhere}
-.info-item strong{color:var(--ink)}
-.info-item a{text-decoration:underline;text-underline-offset:3px}
-.maps-button{display:block;margin-top:20px;padding:13px 16px;border-radius:99px;background:var(--acc);color:#16130f!important;text-align:center;font-size:14px;font-weight:800;text-decoration:none!important}
-.info-example{font-size:11px!important;text-align:center;margin:12px 0 0!important;color:var(--soft)!important}
-@media(max-width:420px){.info-grid{grid-template-columns:1fr;gap:13px}}
+/* Bloc coordonnées : présentation sobre et cohérente avec le menu */
+.restaurant-info{margin:34px 0 18px;padding:28px 26px;background:var(--card);border:1px solid #ffffff18;border-radius:18px;text-align:left;color:var(--ink)}
+.info-heading{margin-bottom:24px}
+.info-kicker{display:block;margin-bottom:8px;color:var(--acc);font-size:10px;font-weight:800;letter-spacing:.16em}
+.restaurant-info> .info-heading h2{font-size:25px;line-height:1.15;margin:0 0 6px;color:var(--ink);letter-spacing:-.03em;text-transform:none}
+.info-heading>p{margin:0;color:var(--soft);font-size:13px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:22px}
+.info-item{display:flex;gap:13px;align-items:flex-start;min-width:0}
+.info-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#ffffff0b;color:var(--acc)}
+.info-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.info-item h3{font-size:13px;font-weight:700;margin:0 0 5px;color:var(--ink)}
+.info-item p,.info-item strong,.info-item a{font-size:13px;line-height:1.55;margin:0;color:var(--soft);overflow-wrap:anywhere}
+.info-item strong{display:block;color:var(--ink);font-weight:600}
+.info-item a{text-decoration:none}
+.info-item a:hover{text-decoration:underline;text-underline-offset:3px}
+.social-info{padding-left:51px}
+.social-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.social-link{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:9px;background:#ffffff0b;color:var(--ink)!important;font-size:12px!important;font-weight:650;text-decoration:none!important;transition:transform .18s ease,background .18s ease}
+.social-link:hover{transform:translateY(-1px);background:#ffffff16}
+.social-link svg{width:17px;height:17px;fill:currentColor}
+.facebook-link svg{color:#1877F2}
+.tiktok-link svg{color:#fff;filter:drop-shadow(-1px 0 #25F4EE) drop-shadow(1px 0 #FE2C55)}
+.maps-button{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;padding:14px 18px;border-radius:10px;background:var(--acc);color:#16130f!important;text-align:center;font-size:13px;font-weight:800;text-decoration:none!important;transition:filter .18s ease}
+.maps-button:hover{filter:brightness(1.08)}
+.maps-button span{font-size:16px}
+.info-example{font-size:10px!important;line-height:1.5;text-align:center;margin:14px 0 0!important;color:var(--soft)!important;opacity:.75}
+@media(max-width:480px){.restaurant-info{padding:22px 18px}.info-grid{grid-template-columns:1fr;row-gap:18px}.social-info{padding-left:51px}}
+@media(prefers-reduced-motion:reduce){.social-link,.maps-button{transition:none}}
