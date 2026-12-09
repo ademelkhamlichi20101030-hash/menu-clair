@@ -61,3 +61,11 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 12px 30px #0008}
 .card-preview .card-site{left:5.8%;bottom:1.9%}
 .product .glow{border:0;border-radius:0;box-shadow:none;width:100%;height:100%;background:radial-gradient(closest-side,#d9b66e26,#d9b66e00)}
 .card-preview .card-site{left:7%;bottom:3.4%}
+
+/* Section photos : cartes en situation dans des salles */
+.salles-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:38px}
+.salles-grid figure{margin:0;position:relative;overflow:hidden;border-radius:20px;border:1px solid #34382f;background:#191b18;box-shadow:0 20px 50px #0006}
+.salles-grid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s ease}
+.salles-grid figure:hover img{transform:scale(1.03)}
+.salles-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;font-size:13px;color:#f4f1e8;background:linear-gradient(#0000,#000c)}
+@media(max-width:620px){.salles-grid{grid-template-columns:1fr;gap:14px}}
