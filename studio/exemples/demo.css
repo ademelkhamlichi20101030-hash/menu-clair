@@ -50,3 +50,17 @@ body[data-style=snack] .chips li{animation:none;background:#0007;border:1px soli
 .embed .flag a,.embed footer nav,.embed footer>a,.embed footer #credits+p{display:none}
 .art{background:var(--art)}
 #credits a{color:inherit;padding:0 3px}
+
+/* Bloc coordonnées du restaurant en bas du menu de démonstration */
+.restaurant-info{margin:26px 0 18px;padding:22px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);border-radius:18px;text-align:left;color:var(--ink)}
+.restaurant-info>h2{font-size:21px;margin:0 0 16px;color:var(--acc)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info-item{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.info-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--art);color:var(--acc);font-size:18px}
+.info-item h3{font-size:13px;margin:0 0 4px}
+.info-item p,.info-item strong,.info-item a{font-size:13px;margin:0;color:var(--soft);overflow-wrap:anywhere}
+.info-item strong{color:var(--ink)}
+.info-item a{text-decoration:underline;text-underline-offset:3px}
+.maps-button{display:block;margin-top:20px;padding:13px 16px;border-radius:99px;background:var(--acc);color:#16130f!important;text-align:center;font-size:14px;font-weight:800;text-decoration:none!important}
+.info-example{font-size:11px!important;text-align:center;margin:12px 0 0!important;color:var(--soft)!important}
+@media(max-width:420px){.info-grid{grid-template-columns:1fr;gap:13px}}
