@@ -70,9 +70,9 @@ body[data-style=snack] .chips li{animation:none;background:#0007;border:1px soli
 .info-item a:hover{text-decoration:underline;text-underline-offset:3px}
 .socials-item{padding-left:2px}
 .social-links{display:flex;gap:7px;margin-top:2px}
-.social-link{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff20;border-radius:50%;background:#ffffff08;text-decoration:none;transition:background .18s ease,transform .18s ease}
+.social-link{display:flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #ffffff20;border-radius:50%;background:#ffffff08;text-decoration:none;transition:background .18s ease,transform .18s ease}
 .social-link:hover{background:#ffffff18;transform:translateY(-2px)}
-.social-link svg{display:block;width:23px;height:23px;fill:currentColor}
+.social-link svg{display:block;position:static;flex:0 0 22px;width:22px;height:22px;margin:0 auto;padding:0;transform:none;vertical-align:middle;overflow:visible;fill:currentColor}
 .facebook-link svg{color:#1877F2}
 .instagram-link svg{color:#F56040}
 .tiktok-link svg{color:#fff;filter:drop-shadow(-1px 0 #25F4EE) drop-shadow(1px 0 #FE2C55)}
@@ -93,7 +93,7 @@ body[data-style=snack] .chips li{animation:none;background:#0007;border:1px soli
  .info-label{font-size:7px;margin-bottom:3px}
  .info-item strong,.info-item p,.info-item a{font-size:10px}
  .social-links{gap:6px}
- .social-link{width:30px;height:30px}
+ .social-link{flex-basis:30px;width:30px;height:30px}
  .info-bottom{gap:7px;padding-top:10px}
  .info-bottom p{font-size:8px}
  .maps-button{padding:8px 9px;font-size:9px}
@@ -111,3 +111,7 @@ body[data-style=snack] .chips li{animation:none;background:#0007;border:1px soli
  footer{padding:22px 0 14px}
  footer>a.cta-link{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:12px 17px;min-height:44px;border-radius:10px;background:#d6a84d;color:#1b1711;text-decoration:none;font-size:13px;font-weight:800;line-height:1.2}
 }
+
+/* Centrage strict des pictogrammes sociaux dans leurs pastilles */
+.social-links .social-link{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:0!important;text-align:center!important}
+.social-links .social-link>svg{display:block!important;position:static!important;inset:auto!important;float:none!important;margin:0!important;flex:none!important;align-self:center!important;transform:none!important}
