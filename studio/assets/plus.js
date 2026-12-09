@@ -54,6 +54,13 @@ form.addEventListener("submit", () => {
 frame.addEventListener("load", () => {
   if (pending) done("Demande envoyée au service de messagerie. Cette page ne peut pas vérifier sa réception : sans réponse de notre part, renvoyez-la ou copiez-la pour nous la transmettre. Si vous avez demandé une confirmation, regardez aussi dans vos courriers indésirables (spams).");
 });
+$("#sendWhatsApp").addEventListener("click", () => {
+  if (!form.reportValidity()) return;
+  const v = id => $("#" + id).value.trim();
+  const message = `Bonjour MenuClair, je souhaite recevoir un devis.\n\nPrénom : ${v("name")}\nÉtablissement : ${v("place")}\nE-mail : ${v("email")}\nNombre de cartes : ${v("quantity")}\nMenu : ${v("details") || "À définir"}`;
+  const url = "https://wa.me/32493931516?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener,noreferrer");
+});
 $("#copy").addEventListener("click", async () => {
   if (!form.reportValidity()) return;
   const v = id => $("#" + id).value.trim();
