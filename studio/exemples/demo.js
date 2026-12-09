@@ -87,14 +87,30 @@ if (new URLSearchParams(location.search).has("integre")) document.body.classList
 if (style === "snack") {
   document.querySelector("footer").insertAdjacentHTML("afterbegin", `
     <section class="restaurant-info" aria-labelledby="restaurant-info-title">
-      <h2 id="restaurant-info-title">Nous trouver</h2>
+      <div class="info-heading"><span class="info-kicker">CROC’DÉMO · BRUXELLES</span><h2 id="restaurant-info-title">Passez nous voir</h2><p>On vous accueille tous les jours.</p></div>
       <div class="info-grid">
-        <div class="info-item"><span class="info-icon" aria-hidden="true">◷</span><div><h3>Horaires</h3><p>Lundi – dimanche</p><strong>11h00 – 23h00</strong></div></div>
-        <div class="info-item"><span class="info-icon" aria-hidden="true">⌖</span><div><h3>Adresse</h3><p>Rue de la Démo 12</p><strong>1000 Bruxelles</strong></div></div>
-        <div class="info-item"><span class="info-icon" aria-hidden="true">☎</span><div><h3>Téléphone</h3><a href="tel:+3220000000">02 000 00 00</a></div></div>
-        <div class="info-item"><span class="info-icon" aria-hidden="true">◎</span><div><h3>Réseaux sociaux</h3><p><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram · @croc.demo</a></p><p><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook · Croc’Démo</a></p></div></div>
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><h3>Horaires</h3><p>Lundi – dimanche</p><strong>11h00 – 23h00</strong></div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><h3>Adresse</h3><p>Rue de la Démo 12</p><strong>1000 Bruxelles</strong></div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5 9 3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L16 13l5 2-.5 2.5a3 3 0 0 1-3.2 2.5A17 17 0 0 1 4 6.7a3 3 0 0 1 2.5-3.2Z"/></svg></span>
+          <div><h3>Téléphone</h3><a href="tel:+3220000000">02 000 00 00</a></div>
+        </div>
+        <div class="info-item social-info">
+          <div><h3>Suivez-nous</h3>
+            <div class="social-links">
+              <a class="social-link facebook-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg><span>Facebook</span></a>
+              <a class="social-link tiktok-link" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.2a7.1 7.1 0 0 1-4.4-1.5v7.1a5.8 5.8 0 1 1-5-5.7v3a2.8 2.8 0 1 0 2 2.7V2.5h3a4.2 4.2 0 0 0 4.4 3.7z"/></svg><span>TikTok</span></a>
+            </div>
+          </div>
+        </div>
       </div>
-      <a class="maps-button" href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+D%C3%A9mo+12%2C+1000+Bruxelles" target="_blank" rel="noopener">Voir l’itinéraire sur Google Maps ↗</a>
+      <a class="maps-button" href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+D%C3%A9mo+12%2C+1000+Bruxelles" target="_blank" rel="noopener">Voir l’itinéraire sur Google Maps <span aria-hidden="true">↗</span></a>
       <p class="info-example">Coordonnées fictives pour la démonstration — à remplacer par celles du restaurant.</p>
     </section>`);
 }
