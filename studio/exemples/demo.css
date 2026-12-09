@@ -79,3 +79,34 @@ body[data-style=snack] .chips li{animation:none;background:#0007;border:1px soli
 .info-example{font-size:10px!important;line-height:1.5;text-align:center;margin:14px 0 0!important;color:var(--soft)!important;opacity:.75}
 @media(max-width:480px){.restaurant-info{padding:22px 18px}.info-grid{grid-template-columns:1fr;row-gap:18px}.social-info{padding-left:51px}}
 @media(prefers-reduced-motion:reduce){.social-link,.maps-button{transition:none}}
+
+
+/* Mobile : pied de page compact, sans gros blocs ni espaces inutiles */
+@media(max-width:600px){
+  footer{padding:22px 0 28px}
+  .restaurant-info{margin:18px 0 10px;padding:17px 15px;border-radius:13px}
+  .info-heading{margin-bottom:15px}
+  .info-kicker{font-size:9px;margin-bottom:5px}
+  .restaurant-info>.info-heading h2{font-size:20px;margin-bottom:3px}
+  .info-heading>p{font-size:11px}
+  .info-grid{grid-template-columns:1fr 1fr;column-gap:12px;row-gap:14px}
+  .info-item{gap:8px}
+  .info-icon{width:27px;height:27px;border-radius:8px;background:transparent}
+  .info-icon svg{width:16px;height:16px}
+  .info-item h3{font-size:11px;margin-bottom:2px}
+  .info-item p,.info-item strong,.info-item a{font-size:11px;line-height:1.4}
+  .social-info{padding-left:0}
+  .social-info>div{min-width:0}
+  .social-links{gap:5px;margin-top:5px}
+  .social-link{gap:4px;padding:5px 6px;border-radius:7px;font-size:10px!important}
+  .social-link svg{width:14px;height:14px}
+  .maps-button{margin-top:16px;padding:11px 12px;border-radius:8px;font-size:11px}
+  .info-example{font-size:9px!important;margin-top:9px!important}
+}
+@media(max-width:360px){
+  .restaurant-info{padding:14px 12px}
+  .info-grid{column-gap:8px}
+  .info-item{gap:5px}
+  .social-link{padding:5px}
+  .social-link span{font-size:9px}
+}
