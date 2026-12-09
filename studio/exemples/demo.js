@@ -83,6 +83,22 @@ mark();
 /* Affichage intégré dans la page d'accueil : pas de liens qui rechargeraient le site dans le cadre. */
 if (new URLSearchParams(location.search).has("integre")) document.body.classList.add("embed");
 
+/* Coordonnées fictives pour illustrer le bas du menu Croc’Démo. */
+if (style === "snack") {
+  document.querySelector("footer").insertAdjacentHTML("afterbegin", `
+    <section class="restaurant-info" aria-labelledby="restaurant-info-title">
+      <h2 id="restaurant-info-title">Nous trouver</h2>
+      <div class="info-grid">
+        <div class="info-item"><span class="info-icon" aria-hidden="true">◷</span><div><h3>Horaires</h3><p>Lundi – dimanche</p><strong>11h00 – 23h00</strong></div></div>
+        <div class="info-item"><span class="info-icon" aria-hidden="true">⌖</span><div><h3>Adresse</h3><p>Rue de la Démo 12</p><strong>1000 Bruxelles</strong></div></div>
+        <div class="info-item"><span class="info-icon" aria-hidden="true">☎</span><div><h3>Téléphone</h3><a href="tel:+3220000000">02 000 00 00</a></div></div>
+        <div class="info-item"><span class="info-icon" aria-hidden="true">◎</span><div><h3>Réseaux sociaux</h3><p><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram · @croc.demo</a></p><p><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook · Croc’Démo</a></p></div></div>
+      </div>
+      <a class="maps-button" href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+D%C3%A9mo+12%2C+1000+Bruxelles" target="_blank" rel="noopener">Voir l’itinéraire sur Google Maps ↗</a>
+      <p class="info-example">Coordonnées fictives pour la démonstration — à remplacer par celles du restaurant.</p>
+    </section>`);
+}
+ 
 /* Crédits des photos du menu affiché */
 const used = [...new Set(Object.values(menu.cats).flat().map(item => item[4]).filter(Boolean))];
 const commons = used.filter(r => r.startsWith("w:")).map(r => r.slice(2));
