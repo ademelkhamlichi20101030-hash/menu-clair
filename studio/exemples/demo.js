@@ -15,6 +15,15 @@ const MENUS = {
 
 /* Photos réelles : "u:" = Unsplash, "w:" = Wikimedia Commons (nom exact du fichier).
    Pour utiliser les photos d'un client, remplacer par le chemin du fichier. */
+/* Allergènes d'exemple (fictifs), affichés sous chaque plat concerné. */
+const ALLERGENS = {
+  "Frites cheddar & oignons":"gluten, lait","Mitraillette":"gluten, œufs, moutarde","Dürüm poulet":"gluten, lait",
+  "Crispy chicken":"gluten, œufs, lait","Hot-dog":"gluten, moutarde","Cheeseburger":"gluten, lait, œufs, sésame",
+  "Double cheese":"gluten, lait, œufs, sésame","Fricadelle":"gluten, œufs","Boulette":"gluten, œufs, céleri",
+  "Nuggets":"gluten, œufs","Onion rings":"gluten, lait","Menu mitraillette":"gluten, œufs, moutarde",
+  "Menu burger":"gluten, lait, œufs, sésame","Menu enfant":"gluten, œufs","Milkshake":"lait",
+  "Brownie":"gluten, lait, œufs, fruits à coque","Gaufre de Liège":"gluten, lait, œufs"
+};
 const photoUrl = (ref, w) => {
   const id = ref.slice(2);
   if (ref.startsWith("u:")) return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * .75)}&q=75`;
@@ -41,7 +50,7 @@ document.getElementById("cats").innerHTML = Object.keys(menu.cats).map(c => `<a 
 document.getElementById("menu").innerHTML = Object.entries(menu.cats).map(([cat, items]) => `
   <section id="${slug(cat)}"><h2>${cat}</h2><ul>${items.map(([n, d, p, tag, art]) => `
     <li>${art ? `<div class="art">${visual(art)}</div>` : ""}
-      <div class="txt"><h3>${n}</h3><p>${d}</p>${tag ? `<span>${tag}</span>` : ""}</div>
+      <div class="txt"><h3>${n}</h3><p>${d}</p>${ALLERGENS[n] ? `<small class="alg">Allergènes : ${ALLERGENS[n]}</small>` : ""}${tag ? `<span>${tag}</span>` : ""}</div>
       <b>${euro(p)}</b></li>`).join("")}</ul></section>`).join("");
 /* Habillage complet du snack : logo, infos, incontournables, recherche. */
 if (style === "snack") {

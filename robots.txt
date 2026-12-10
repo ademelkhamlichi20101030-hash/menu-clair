@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /studio/exemples/
+Disallow: /studio/demo.html
+Disallow: /studio/borough-deli.html
+
+Sitemap: https://menu-clair.com/sitemap.xml

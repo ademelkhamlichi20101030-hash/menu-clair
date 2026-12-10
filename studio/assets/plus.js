@@ -1,6 +1,14 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
+/* WhatsApp : renseigner le numéro au format international sans « + » ni espaces
+   (ex. "32470123456"). Tant qu'il est vide, les boutons WhatsApp restent cachés. */
+const WHATSAPP = "";
+if (/^\d{9,15}$/.test(WHATSAPP)) {
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour, je souhaite commander des cartes MenuClair.")}`;
+  $$("[data-wa]").forEach(el => { el.hidden = false; const a = el.matches("a") ? el : el.querySelector("a"); if (a) a.href = url; });
+}
+
 /* Menu mobile */
 const toggle = $("#toggle"), links = $("#links");
 const setMenu = open => {
@@ -15,7 +23,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 addEventListener("scroll", () => $("header").classList.toggle("scrolled", scrollY > 10), { passive: true });
 $("#year").textContent = new Date().getFullYear();
 
-/* Bouton « devis » sur mobile : masqué en haut de page et près du formulaire */
+/* Bouton « commander » sur mobile : masqué en haut de page et près du formulaire */
 const dock = $(".dock");
 const placeDock = () => {
   const top = $("#contact").getBoundingClientRect().top;
@@ -57,7 +65,7 @@ frame.addEventListener("load", () => {
 $("#copy").addEventListener("click", async () => {
   if (!form.reportValidity()) return;
   const v = id => $("#" + id).value.trim();
-  const text = `Demande de devis MenuClair\n\nPrénom : ${v("name")}\nÉtablissement : ${v("place")}\nE-mail : ${v("email")}\nNombre de cartes : ${v("quantity")}\nMenu : ${v("details") || "à définir"}`;
+  const text = `Commande MenuClair\n\nPrénom : ${v("name")}\nÉtablissement : ${v("place")}\nE-mail : ${v("email")}\nNombre de cartes : ${v("quantity")}\nMenu : ${v("details") || "à définir"}`;
   try { await navigator.clipboard.writeText(text); hint.textContent = "Demande copiée. Elle n'a pas été envoyée : collez-la dans le message de votre choix."; }
   catch { window.prompt("Copiez votre demande :", text); }
 });
