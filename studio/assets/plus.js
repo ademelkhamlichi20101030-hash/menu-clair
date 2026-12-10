@@ -1,14 +1,6 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-/* WhatsApp : renseigner le numéro au format international sans « + » ni espaces
-   (ex. "32470123456"). Tant qu'il est vide, les boutons WhatsApp restent cachés. */
-const WHATSAPP = "";
-if (/^\d{9,15}$/.test(WHATSAPP)) {
-  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour, je souhaite commander des cartes MenuClair.")}`;
-  $$("[data-wa]").forEach(el => { el.hidden = false; const a = el.matches("a") ? el : el.querySelector("a"); if (a) a.href = url; });
-}
-
 /* Menu mobile */
 const toggle = $("#toggle"), links = $("#links");
 const setMenu = open => {
@@ -51,7 +43,7 @@ const submit = form.querySelector('[type="submit"]');
 let pending = null;
 const done = message => {
   clearTimeout(pending); pending = null;
-  submit.disabled = false; submit.textContent = "Envoyer ma demande ↗";
+  submit.disabled = false; submit.textContent = "Envoyer ma demande par e-mail ↗";
   hint.textContent = message;
 };
 form.addEventListener("submit", () => {
@@ -61,6 +53,13 @@ form.addEventListener("submit", () => {
 });
 frame.addEventListener("load", () => {
   if (pending) done("Demande envoyée au service de messagerie. Cette page ne peut pas vérifier sa réception : sans réponse de notre part, renvoyez-la ou copiez-la pour nous la transmettre. Si vous avez demandé une confirmation, regardez aussi dans vos courriers indésirables (spams).");
+});
+$("#sendWhatsApp").addEventListener("click", () => {
+  if (!form.reportValidity()) return;
+  const v = id => $("#" + id).value.trim();
+  const message = `Bonjour MenuClair, je souhaite commander des cartes MenuClair.\n\nPrénom : ${v("name")}\nÉtablissement : ${v("place")}\nE-mail : ${v("email")}\nNombre de cartes : ${v("quantity")}\nMenu : ${v("details") || "À définir"}`;
+  const url = "https://wa.me/32493931516?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener,noreferrer");
 });
 $("#copy").addEventListener("click", async () => {
   if (!form.reportValidity()) return;
