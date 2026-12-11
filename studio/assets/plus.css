@@ -78,3 +78,9 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 12px 30px #0008}
 .whatsapp-float svg{width:25px;height:25px;flex:none}
 .whatsapp-float:focus-visible{outline:2px solid #d6b56d;outline-offset:4px}
 @media(max-width:800px){.whatsapp-float{right:16px;bottom:78px;width:46px;height:46px}.whatsapp-float svg{width:22px;height:22px}}
+
+/* Section « Pour qui ? » */
+.pourqui{padding-top:0}
+.pq-list{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.pq-list li{padding:12px 24px;border:1px solid #6b5a33;border-radius:999px;background:#1a1b17;color:#f4f1e8;font-weight:600;font-size:16px}
+.pourqui h2{text-wrap:balance}
